@@ -3,17 +3,31 @@ Graph models
 
 :synopsis: Renders a graphical overview of your project or specified apps.
 
-Creates a GraphViz_ dot file for the specified app names based on their models.py.
-You can pass multiple app names and they will all be combined into a single model.
-Output is usually directed to a dot file.
+Creates a graph from the models of the specified Django apps. Pass multiple
+app labels to combine their models in one graph.
 
 Several options are available: grouping models, including inheritance,
 excluding models and columns, and changing the layout when rendering to an output
 image.
 
-With the latest revisions it's also possible to specify an output file if
-pygraphviz_ is installed and render directly to an image or other supported
-file-type.
+Output formats
+--------------
+
+By default, ``graph_models`` writes GraphViz_ DOT text to standard output.
+Use ``--output`` (``-o``) with a ``.dot`` or ``.json`` filename to save
+DOT text or structured model data directly. Neither format requires a
+rendering library. Use ``--json`` without a filename to write JSON to
+standard output::
+
+  $ ./manage.py graph_models -a -o models.dot
+  $ ./manage.py graph_models -a -o models.json
+  $ ./manage.py graph_models -a --json
+
+To render an image, choose a filename with the desired extension, such as
+``.png`` for a raster image or ``.svg`` for a scalable vector image. Image
+rendering requires pygraphviz_ or pydot_, and GraphViz_::
+
+  $ ./manage.py graph_models -a -o models.svg
 
 
 Selecting a library
